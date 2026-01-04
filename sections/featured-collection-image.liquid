@@ -1,0 +1,116 @@
+<div data-section-id="{{ section.id }}" data-section-type="featured-collection-image" class="{{ section.settings.class }}">
+  <div class="collection-grid">
+    {%- for block in section.blocks -%}
+      {% assign mod_featured = block.settings.featured_collection %}
+      {% assign mod_collection = collections[mod_featured] %}
+      <a href="{{ mod_collection.url }}" class="collection-grid__item">
+        <h3 class="collection-grid__title">{{ mod_collection.title }}</h3>
+      </a>
+      {%- if forloop.index == 25 -%}
+        <div class="section-header-custom section-header-custom-heading">
+          <h2 class="section-header-custom-title">
+            <span>FOR VIETNAMESE</span>
+          </h2>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  <div class="collection-featured">
+    {%- for block in section.blocks -%}
+      {% assign mod_featured = block.settings.featured_collection %}
+      {% assign mod_collection = collections[mod_featured] %}
+      {% assign products_per_row = block.settings.num_per_row | default: 2 %}
+      {% assign rows = block.settings.num_rows | default: 4 %}
+      {% assign show_heading = block.settings.show_heading | default: true %}
+      {% assign total_products = products_per_row | times: rows %}
+      {% if show_heading == true %}
+        <div class="section-header-custom">
+          <h2 class="section-header-custom-title">
+            <span>{{ mod_collection.title | escape }}</span>
+          </h2>
+          {%- assign featured_image = block.settings.image | default: mod_collection.featured_image -%}
+          {%- if featured_image -%}
+            <a href="{{ mod_collection.url }}">
+              {{ featured_image | image_url: width: nil | image_tag: height: nil, srcset: nil }}
+            </a>
+          {%- endif -%}
+        </div>
+      {% endif %}
+    
+      {% case products_per_row %}
+        {% when 3 %}
+          {% assign grid_item_width = 'medium--one-third post-large--one-third' %}
+        {% when 4 %}
+          {% assign grid_item_width = 'medium-down--one-half post-large--one-quarter' %}
+        {% when 5 %}
+          {% assign grid_item_width = 'medium-down--one-half post-large--one-fifth' %}
+      {% endcase %}
+    
+      <div class="grid-uniform">
+        {% for product in mod_collection.products limit: total_products %}
+          {% assign featured = product %}
+          <div class="grid__item {{grid_item_width}}" {{ block.shopify_attributes }}>
+            {% include 'product-grid-item' %}
+          </div>
+        {% else %}
+          <div class="grid__item">
+            <div class="helper-section">
+              <div class="grid-uniform helper-content">
+                {% for i in (1..total_products) %}
+                  <div class="grid__item {{grid_item_width}}">
+                    <a href="/admin/products" class="grid-link{% if block.settings.center_grid_link %} text-center{% endif %}">
+                      <span class="grid-link__image">
+                        <span class="grid-link__image-centered">
+                          {% capture current %}{% cycle 1, 2, 3, 4, 5 %}{% endcapture %}
+                          {{ 'product-' | append: current | placeholder_svg_tag: 'placeholder-svg' }}
+                        </span>
+                      </span>
+                      {% comment %}<p class="grid-link__title">{{ 'home_page.onboarding.product_title' | t }}</p>{% endcomment %}
+                      <p class="grid-link__meta">
+                        <strong>$19.99</strong>
+                      </p>
+                    </a>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+
+
+{% schema %}
+{
+  "name": "Featured collection image",
+  "class": "index-section",
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "featured_collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured collection image",
+      "category": "Collection"
+    }
+  ]
+}
+{% endschema %}

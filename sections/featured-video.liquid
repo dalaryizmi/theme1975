@@ -1,0 +1,25 @@
+{{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
+
+<div class="img-product__video--rectangular featured-video" style="padding: 10px 0; margin: 0 auto; max-width: 480px;">
+  {%- render 'deferred-media', media: section.settings.video, style: 'style="padding-top: calc(558 / 405 * 100%)"' -%}
+</div>
+
+{% schema %}
+{
+  "name": "Video",
+  "class": "index-section",
+  "settings": [
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video",
+      "category": "Video"
+    }
+  ]
+}
+{% endschema %}

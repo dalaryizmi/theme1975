@@ -1,0 +1,8 @@
+{%- liquid
+  assign results = results | default: nil
+-%}
+
+
+{
+  "products": [{{ results | remove_first: ',' }}]
+}

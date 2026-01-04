@@ -1,0 +1,177 @@
+<div class="express-search">
+  <h2 class="express-search__heading">
+    <span>Express Search</span>
+  </h2>
+  <form action="/collections/all" class="express-search__form">
+    <div class="express-search__row">
+      <h3 class="express-search__title">Nail Bed Size</h3>
+      <div class="express-search__list">
+        <div class="express-search__item">
+          <input type="radio" name="filter.v.option.size" id="nail-bed-size-1" value="">
+          <label for="nail-bed-size-1"><span>All</span></label>
+        </div>
+        <div class="express-search__item">
+          <input type="radio" name="filter.v.option.size" id="nail-bed-size-2" value="XXXS">
+          <label for="nail-bed-size-2"><span>xxxs</span></label>
+        </div>
+        <div class="express-search__item">
+          <input type="radio" name="filter.v.option.size" id="nail-bed-size-3" value="XXS">
+          <label for="nail-bed-size-3"><span>xxs</span></label>
+        </div>
+        <div class="express-search__item">
+          <input type="radio" name="filter.v.option.size" id="nail-bed-size-4" value="XS">
+          <label for="nail-bed-size-4"><span>xs</span></label>
+        </div>
+        <div class="express-search__item">
+          <input type="radio" name="filter.v.option.size" id="nail-bed-size-5" value="S">
+          <label for="nail-bed-size-5"><span>s</span></label>
+        </div>
+        <div class="express-search__item">
+          <input type="radio" name="filter.v.option.size" id="nail-bed-size-6" value="M">
+          <label for="nail-bed-size-6"><span>m</span></label>
+        </div>
+        <div class="express-search__item">
+          <input type="radio" name="filter.v.option.size" id="nail-bed-size-7" value="L">
+          <label for="nail-bed-size-7"><span>l</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="express-search__row">
+      <h3 class="express-search__title">Length</h3>
+      <div class="express-search__list">
+        <div class="express-search__item">
+          <input type="radio" name="filter.p.tag" id="nail-length-1" value="">
+          <label for="nail-length-1"><span>All</span></label>
+        </div>
+        <div class="express-search__item">
+          <input type="radio" name="filter.p.tag" id="nail-length-2" value="Short Length">
+          <label for="nail-length-2"><span>short</span></label>
+        </div>
+        <div class="express-search__item">
+          <input type="radio" name="filter.p.tag" id="nail-length-3" value="Medium Length">
+          <label for="nail-length-3"><span>medium</span></label>
+        </div>
+        <div class="express-search__item">
+          <input type="radio" name="filter.p.tag" id="nail-length-4" value="Long Length">
+          <label for="nail-length-4"><span>long</span></label>
+        </div>
+        <div class="express-search__item">
+          <input type="radio" name="filter.p.tag" id="nail-length-5" value="XLong Length">
+          <label for="nail-length-5"><span>xlong</span></label>
+        </div>
+        <div class="express-search__item">
+          <input type="radio" name="filter.p.tag" id="nail-length-6" value="XXLong Length">
+          <label for="nail-length-6"><span>xxlong</span></label>
+        </div>
+        <div class="express-search__item">
+          <input type="radio" name="filter.p.tag" id="nail-length-7" value="XXXLong Length">
+          <label for="nail-length-7"><span>xxxlong</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="express-search__row">
+      <h3 class="express-search__title">Shape</h3>
+      <div class="express-search__list">
+        {% comment %} <div class="express-search__item">
+          <input type="radio" name="filter.p.m.filter.shape" id="nail-shape-1" value="">
+          <label for="nail-shape-1"><span>All</span></label>
+        </div> {% endcomment %}
+        <div class="express-search__item">
+          <input type="radio" name="filter.p.m.filter.shape" id="nail-shape-2" value="Coffin">
+          <label for="nail-shape-2"><span>coffin</span></label>
+        </div>
+        <div class="express-search__item">
+          <input type="radio" name="filter.p.m.filter.shape" id="nail-shape-3" value="Square">
+          <label for="nail-shape-3"><span>square</span></label>
+        </div>
+        <div class="express-search__item">
+          <input type="radio" name="filter.p.m.filter.shape" id="nail-shape-4" value="Almond">
+          <label for="nail-shape-4"><span>almond</span></label>
+        </div>
+        <div class="express-search__item">
+          <input type="radio" name="filter.p.m.filter.shape" id="nail-shape-5" value="Pointy">
+          <label for="nail-shape-5"><span>pointy</span></label>
+        </div>
+        <div class="express-search__item">
+          <input type="radio" name="filter.p.m.filter.shape" id="nail-shape-6" value="Round">
+          <label for="nail-shape-6"><span>round</span></label>
+        </div>
+        <div class="express-search__item">
+          <input type="radio" name="filter.p.m.filter.shape" id="nail-shape-7" value="Duck">
+          <label for="nail-shape-7"><span>duck</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="express-search__row express-search__row--regular-quality">
+      <h3 class="express-search__title">Regular quality collection</h3>
+      <div class="express-search__list">
+        <div class="express-search__item">
+          <input type="checkbox" name="filter.p.m.custom.price" id="nail-regular-quality-1" value="10">
+          <label for="nail-regular-quality-1"><span>$10</span></label>
+        </div>
+      </div>
+    </div> 
+    <input type="hidden" name="filter.v.availability" value="1">
+    <button type="submit" class="express-search__button">Go</button>
+  </form>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.querySelector('.express-search__form');
+  if (!form) return;
+
+  const shapeInputs = form.querySelectorAll(
+    'input[name="filter.p.m.filter.shape"]'
+  );
+
+  const price10Input = form.querySelector(
+    'input[name="filter.p.m.custom.price"][value="10"]'
+  );
+
+  let selectedShape = '';
+
+  // Ghi nhớ shape (KHÔNG submit)
+  shapeInputs.forEach(input => {
+    input.addEventListener('change', () => {
+      selectedShape = input.value || '';
+    });
+  });
+
+  form.addEventListener('submit', (e) => {
+    // Block submit 
+    if (!selectedShape) {
+      e.preventDefault();
+      alert('Please select a shape before searching.');
+      return;
+    }
+
+    const shapeHandle = selectedShape.toLowerCase();
+    const isPrice10 = price10Input && price10Input.checked;
+
+    //Choosing collection by price
+    if (isPrice10) {
+      form.action = `/collections/${shapeHandle}-10`;
+    } else {
+      form.action = `/collections/${shapeHandle}-0`;
+    }
+
+    // Shopify will auto append another filter
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Express Search",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Express Search",
+      "category": "Advanced"
+    }
+  ]
+}
+{% endschema %}
+ 

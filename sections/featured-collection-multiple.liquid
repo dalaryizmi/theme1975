@@ -1,0 +1,123 @@
+{%- if section.blocks.size > 0 -%}
+  {%- for block in section.blocks -%}
+    {%- if block.settings.featured_collection != blank -%}
+      {%- include 'featured-collection', settings: block.settings -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection multiple",
+  "class": "index-section",
+  "max_blocks": 30,
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "featured_collection",
+          "label": {
+            "cs": "Kolekce",
+            "da": "Kollektion",
+            "de": "Kategorie",
+            "en": "Collection",
+            "es": "Colección",
+            "fi": "Kokoelma",
+            "fr": "Collection",
+            "it": "Collezione",
+            "ja": "コレクション",
+            "ko": "컬렉션",
+            "nb": "Samling",
+            "nl": "Collectie",
+            "pl": "Kolekcja",
+            "pt-BR": "Coleção",
+            "pt-PT": "Coleção",
+            "sv": "Produktserie",
+            "th": "คอลเลกชัน",
+            "tr": "Koleksiyon",
+            "vi": "Bộ sưu tập",
+            "zh-CN": "收藏",
+            "zh-TW": "商品系列"
+          }
+        },
+        {
+          "type": "range",
+          "id": "num_per_row",
+          "label": {
+            "cs": "Počet produktů na řádek",
+            "da": "Produkter pr. række",
+            "de": "Produkte per Reihe",
+            "en": "Products per row",
+            "es": "Productos por fila",
+            "fi": "Tuotteet per rivi",
+            "fr": "Produits par rangée",
+            "it": "Prodotti per riga",
+            "ja": "行あたりの商品数",
+            "ko": "열 별 제품",
+            "nb": "Produkter per rad",
+            "nl": "Producten per rij",
+            "pl": "Liczba produktów na wiersz",
+            "pt-BR": "Produtos por linha",
+            "pt-PT": "Produtos por linha",
+            "sv": "Produkter per rad",
+            "th": "สินค้าฑ์ต่อแถว",
+            "tr": "Satır başına ürün",
+            "vi": "Số sản phẩm trên một hàng",
+            "zh-CN": "每行产品数",
+            "zh-TW": "每列產品數"
+          },
+          "min": 3,
+          "max": 5,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "range",
+          "id": "num_rows",
+          "label": {
+            "cs": "Řádky",
+            "da": "Rækker",
+            "de": "Reihen",
+            "en": "Rows",
+            "es": "Filas",
+            "fi": "Rivit",
+            "fr": "Rangées",
+            "it": "Righe",
+            "ja": "行",
+            "ko": "열",
+            "nb": "Rader",
+            "nl": "Rijen",
+            "pl": "Wiersze",
+            "pt-BR": "Linhas",
+            "pt-PT": "Linhas",
+            "sv": "Rader",
+            "th": "แถว",
+            "tr": "Satırlar",
+            "vi": "Hàng",
+            "zh-CN": "行数",
+            "zh-TW": "列"
+          },
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 4
+        },
+        {
+          "type": "checkbox",
+          "id": "show_heading",
+          "label": "Show heading",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection multiple"
+    }
+  ]
+}
+{% endschema %}

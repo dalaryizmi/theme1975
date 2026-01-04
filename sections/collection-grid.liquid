@@ -1,0 +1,45 @@
+<div class="collection-grid">
+  {%- for block in section.blocks -%}
+    <a href="{{ block.settings.url }}" class="collection-grid__item">
+      <h3 class="collection-grid__title">{{ block.settings.title }}</h3>
+    </a>
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "settings": [
+    
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Collection"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Url"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Grid",
+      "category": "Collection"
+    }
+  ]
+}
+{% endschema %}

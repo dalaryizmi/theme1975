@@ -1,0 +1,160 @@
+{% assign featured = section.settings.featured_collection %}
+{% assign products_per_row = section.settings.num_per_row %}
+{% assign rows = section.settings.num_rows %}
+{% assign total_products = products_per_row | times: rows %}
+
+<collection-scroll data-handle="{{- featured.handle -}}">
+  <div data-section-id="{{ section.id }}" data-section-type="featured-products-section">
+    {% if section.settings.show_heading == true %}
+      <div class="section-header-custom js-section-header-custom" style="display: none;">
+        <h2 class="section-header-custom-title">
+          <span>{{ collections[featured].title | escape }}</span>
+        </h2>
+        {%- if collections[featured].featured_image -%}
+          <a href="{{ collections[featured].url }}">
+            {{ collections[featured] | image_url: width: nil | image_tag: height: nil, srcset: nil }}
+          </a>
+        {%- endif -%}
+      </div>
+    {% endif %}
+    <div class="grid-uniform js-collection-grid-scroll"></div>
+    <div class="collection-scroll__loading js-collection-scrol-loading">
+      <img src="https://infinitescroller.magikcommerce.com/assets/images/mgk-loader.gif" width="" height="" alt="" />
+    </div>
+  </div>
+</collection-scroll>
+
+{% schema %}
+{
+  "name": {
+    "cs": "Propagovaná kolekce",
+    "da": "Udvalgt kollektion",
+    "de": "Vorgestellte Kategorie",
+    "en": "Featured collection",
+    "es": "Colección destacada",
+    "fi": "Esittelyssä oleva kokoelma",
+    "fr": "Collection en vedette",
+    "it": "Collezione in evidenza",
+    "ja": "特集コレクション",
+    "ko": "추천 컬렉션",
+    "nb": "Utvalgt samling",
+    "nl": "Uitgelichte collectie",
+    "pl": "Polecana kolekcja",
+    "pt-BR": "Coleção em destaque",
+    "pt-PT": "Coleção em destaque",
+    "sv": "Utvald kollektion",
+    "th": "คอลเลกชันแนะนำ",
+    "tr": "Öne çıkan koleksiyon",
+    "vi": "Bộ sưu tập nổi bật",
+    "zh-CN": "特色产品系列",
+    "zh-TW": "精選商品系列"
+  },
+  "class": "index-section",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "featured_collection",
+      "label": {
+        "cs": "Kolekce",
+        "da": "Kollektion",
+        "de": "Kategorie",
+        "en": "Collection",
+        "es": "Colección",
+        "fi": "Kokoelma",
+        "fr": "Collection",
+        "it": "Collezione",
+        "ja": "コレクション",
+        "ko": "컬렉션",
+        "nb": "Samling",
+        "nl": "Collectie",
+        "pl": "Kolekcja",
+        "pt-BR": "Coleção",
+        "pt-PT": "Coleção",
+        "sv": "Produktserie",
+        "th": "คอลเลกชัน",
+        "tr": "Koleksiyon",
+        "vi": "Bộ sưu tập",
+        "zh-CN": "收藏",
+        "zh-TW": "商品系列"
+      }
+    },
+    {
+      "type": "range",
+      "id": "num_per_row",
+      "label": {
+        "cs": "Počet produktů na řádek",
+        "da": "Produkter pr. række",
+        "de": "Produkte per Reihe",
+        "en": "Products per row",
+        "es": "Productos por fila",
+        "fi": "Tuotteet per rivi",
+        "fr": "Produits par rangée",
+        "it": "Prodotti per riga",
+        "ja": "行あたりの商品数",
+        "ko": "열 별 제품",
+        "nb": "Produkter per rad",
+        "nl": "Producten per rij",
+        "pl": "Liczba produktów na wiersz",
+        "pt-BR": "Produtos por linha",
+        "pt-PT": "Produtos por linha",
+        "sv": "Produkter per rad",
+        "th": "สินค้าฑ์ต่อแถว",
+        "tr": "Satır başına ürün",
+        "vi": "Số sản phẩm trên một hàng",
+        "zh-CN": "每行产品数",
+        "zh-TW": "每列產品數"
+      },
+      "min": 3,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "num_rows",
+      "label": {
+        "cs": "Řádky",
+        "da": "Rækker",
+        "de": "Reihen",
+        "en": "Rows",
+        "es": "Filas",
+        "fi": "Rivit",
+        "fr": "Rangées",
+        "it": "Righe",
+        "ja": "行",
+        "ko": "열",
+        "nb": "Rader",
+        "nl": "Rijen",
+        "pl": "Wiersze",
+        "pt-BR": "Linhas",
+        "pt-PT": "Linhas",
+        "sv": "Rader",
+        "th": "แถว",
+        "tr": "Satırlar",
+        "vi": "Hàng",
+        "zh-CN": "行数",
+        "zh-TW": "列"
+      },
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show heading",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured collection",
+      "category": "Collection",
+      "settings": {
+        "featured_collection": "frontpage"
+      }
+    }
+  ]
+}
+{% endschema %}

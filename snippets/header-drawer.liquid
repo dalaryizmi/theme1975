@@ -1,0 +1,142 @@
+{%- assign menu = linklists['main-menu'] -%}
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>
+<header-drawer data-breakpoint="tablet">
+  <details id="Details-menu-drawer-container" class="menu-drawer-container">
+    <summary class="header__icon header__icon--menu header__icon--summary link focus-inset" aria-label="{{ 'sections.header.menu' | t }}">
+      <span>
+        <span style="padding-top: 2px;" class="icon icon-hamburger" aria-hidden="true"><img style="width: 16px;" src="https://cdn.shopify.com/s/files/1/0521/2694/1334/files/menu-button.png"></span>
+        {% render 'icon-arrow' %}
+      </span>
+    </summary>
+    <div id="menu-drawer" class="gradient menu-drawer motion-reduce" tabindex="-1">
+      <div class="menu-drawer__inner-container">
+        <div class="menu-drawer__navigation-container">
+          <nav class="menu-drawer__navigation">
+            <ul class="menu-drawer__menu has-submenu list-menu" role="list">
+              {%- for link in menu.links -%}
+                <li>
+                  {%- if link.links != blank -%}
+                    <details id="Details-menu-drawer-menu-item-{{ forloop.index }}">
+                      <summary class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if link.child_active %} menu-drawer__menu-item--active{% endif %}">
+                        {{ link.title | escape }}
+                        {% render 'icon-arrow' %}
+                        {% render 'icon-caret' %}
+                      </summary>
+                      <div id="link-{{ link.handle | escape }}" class="menu-drawer__submenu has-submenu gradient motion-reduce" tabindex="-1">
+                        <div class="menu-drawer__inner-submenu">
+                          <button class="menu-drawer__close-button link link--text focus-inset" aria-expanded="true">
+                            {{ link.title | escape }}
+                            {% render 'icon-arrow' %}
+                          </button>
+                          <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
+                            {%- for childlink in link.links -%}
+                              <li>
+                                {%- if childlink.links == blank -%}
+                                  <a href="{{ childlink.url }}" class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"{% if childlink.current %} aria-current="page"{% endif %}>
+                                    {{ childlink.title | escape }}
+                                    {% render 'icon-arrow' %}
+                                  </a>
+                                {%- else -%}
+                                  {%- if childlink.handle == 'sizes' -%}
+                                    {%- assign loop_index = forloop.index -%}
+                                    <details id="Details-menu-drawer-submenu-{{ loop_index }}">
+                                      <summary class="menu-drawer__menu-item link link--text list-menu__item focus-inset">
+                                        {{ childlink.title | escape }}
+                                        {% render 'icon-arrow' %}
+                                        {% render 'icon-caret' %}
+                                      </summary>
+                                      <div id="childlink-{{ childlink.handle | escape }}" class="menu-drawer__submenu has-submenu gradient motion-reduce">
+                                        <button class="menu-drawer__close-button link link--text focus-inset" aria-expanded="true">
+                                          {{ childlink.title | escape }}
+                                          {% render 'icon-arrow' %}
+                                        </button>
+                                        <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
+                                          {%- assign sizelink = linklists['sizes'] -%}
+                                          {%- for childsize in sizelink.links -%}
+                                            <li>
+                                              {%- if childsize.links == blank -%}
+                                                <a href="{{ childsize.url }}" class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if childsize.current %} menu-drawer__menu-item--active{% endif %}"{% if childsize.current %} aria-current="page"{% endif %}>
+                                                  {{ childsize.title | escape }}
+                                                  {% render 'icon-arrow' %}
+                                                </a>
+                                              {%- else -%}
+                                                <details id="Details-menu-drawer-submenu-11{{ loop_index }}">
+                                                  <summary class="menu-drawer__menu-item link link--text list-menu__item focus-inset">
+                                                    {{ childsize.title | escape }}
+                                                    {% render 'icon-arrow' %}
+                                                    {% render 'icon-caret' %}
+                                                  </summary>
+                                                  <div id="childsize-{{ childsize.handle | escape }}" class="menu-drawer__submenu has-submenu gradient motion-reduce">
+                                                    <button class="menu-drawer__close-button link link--text focus-inset" aria-expanded="true">
+                                                      {{ childsize.title | escape }}
+                                                      {% render 'icon-arrow' %}
+                                                    </button>
+                                                    <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
+                                                      {%- for grandsize in childsize.links -%}
+                                                        <li>
+                                                          <a href="{{ grandsize.url }}" class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if grandsize.current %} menu-drawer__menu-item--active{% endif %}"{% if grandsize.current %} aria-current="page"{% endif %}>
+                                                            {{ grandsize.title | escape }}
+                                                            {% render 'icon-arrow' %}
+                                                          </a>
+                                                        </li>
+                                                      {%- endfor -%}
+                                                    </ul>
+                                                  </div>
+                                                </details>
+                                              {%- endif -%}
+                                            </li>
+                                          {%- endfor -%}
+                                        </ul>
+                                      </div>
+                                    </details>
+                                  {%- else -%}
+                                    <details id="Details-menu-drawer-submenu-{{ forloop.index }}">
+                                      <summary class="menu-drawer__menu-item link link--text list-menu__item focus-inset">
+                                        {{ childlink.title | escape }}
+                                        {% render 'icon-arrow' %}
+                                        {% render 'icon-caret' %}
+                                      </summary>
+                                      <div id="childlink-{{ childlink.handle | escape }}" class="menu-drawer__submenu has-submenu gradient motion-reduce">
+                                        <button class="menu-drawer__close-button link link--text focus-inset" aria-expanded="true">
+                                          {{ childlink.title | escape }}
+                                          {% render 'icon-arrow' %}
+                                        </button>
+                                        <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
+                                          {%- for grandchildlink in childlink.links -%}
+                                            <li>
+                                              <a href="{{ grandchildlink.url }}" class="menu-drawer__menu-item menu-drawer__menu-item--text link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %}"{% if grandchildlink.current %} aria-current="page"{% endif %}>
+                                                {{ grandchildlink.title | escape }}
+                                              </a>
+                                            </li>
+                                          {%- endfor -%}
+                                        </ul>
+                                      </div>
+                                    </details>
+                                  {%- endif -%}
+                                {%- endif -%}
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        </div>
+                      </div>
+                    </details>
+                  {%- else -%}
+                    <a href="{{ link.url }}" class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if link.current %} menu-drawer__menu-item--active{% endif %}"{% if link.current %} aria-current="page"{% endif %}>
+                      {{ link.title | escape }}
+                      {% render 'icon-arrow' %}
+                    </a>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <div class="menu-drawer__overlay js-menu-drawer-overlay"></div>
+    </div>
+  </details>
+</header-drawer>

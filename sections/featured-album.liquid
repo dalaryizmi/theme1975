@@ -1,0 +1,74 @@
+{%- assign settings = section.settings -%}
+{%- assign blocks = section.blocks -%}
+
+{%- if blocks.size > 0 -%}
+  <div class="page-width feature-album">
+    {%- if settings.image -%}
+      <a href="{{ settings.url }}" class="feature-album__left feature-album__item">
+        {{- settings.image | image_url: width: nil | image_tag: height: nil, srcset: nil -}}
+      </a>
+    {%- endif -%}
+    <div class="feature-album__right">
+      {%- for block in blocks -%}
+        <div class="feature-album__item-wrapper">
+          <a href="{{ block.settings.url }}" class="feature-album__item">
+            {{- block.settings.image | image_url: width: nil | image_tag: height: nil, srcset: nil -}}
+          </a>
+          <span class="feature-album__text">{{ block.settings.text }}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+
+
+
+{% schema %}
+{
+  "name": "Featured Album",
+  "class": "index-section album-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Url"
+    }
+  ],
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Url"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Album",
+      "category": "Featured Album"
+    }
+  ]
+}
+{% endschema %}

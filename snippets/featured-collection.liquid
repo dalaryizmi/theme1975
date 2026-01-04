@@ -1,0 +1,75 @@
+{%- assign settings = settings | default: nil -%}
+{% assign featured = settings.featured_collection %}
+{% assign products_per_row = settings.num_per_row %}
+{% assign rows = settings.num_rows %}
+{% assign total_products = products_per_row | times: rows %}
+{%- if featured == 'pnew' -%}
+	{%- assign total_products = 150 -%}
+{%- endif -%}
+{% assign count = 0 %}
+{% capture count_flag %}
+	{% increment count %}
+{% endcapture %}
+{% assign count_flag = count_flag | plus: 0 | times: 1 %}
+
+{%- if count_flag <= 3 and section.index <= 3 -%}
+	<div data-section-type="featured-products-section">
+			{% if settings.show_heading == true %}
+				<div class="section-header-custom js-section-header-custom">
+					<h2 class="section-header-custom-title">
+						<span>{{ collections[featured].title | escape }}</span>
+					</h2>
+					{%- if collections[featured].featured_image -%}
+						<a href="{{ collections[featured].url }}">
+							{{ collections[featured] | image_url: width: nil | image_tag: height: nil, srcset: nil }}
+						</a>
+					{%- endif -%}
+				</div>
+			{% endif %}
+			{% case products_per_row %}
+				{% when 3 %}
+					{% assign grid_item_width = 'medium--one-third post-large--one-third' %}
+					{%- assign product_width = 410 -%}
+				{% when 4 %}
+					{% assign grid_item_width = 'medium-down--one-half post-large--one-quarter' %}
+					{%- assign product_width = 335 -%}
+				{% when 5 %}
+					{% assign grid_item_width = 'medium-down--one-half post-large--one-fifth' %}
+					{%- assign product_width = 335 -%}
+			{% endcase %}
+	
+
+			<div class="grid-uniform">
+				{% paginate collections[featured].products by total_products %}
+					{% for product in collections[featured].products %}
+						{% assign featured = product %}
+						<div class="grid__item {{ grid_item_width }}">
+							{% include 'product-grid-item' %}
+						</div>
+					{% endfor %}
+				{% endpaginate %}
+			</div>
+		</div>
+{%- else -%}
+	<collection-scroll data-handle="{{- settings.featured_collection.handle -}}" data-index="{{- section.index -}}">
+		<div data-section-type="featured-products-section">
+			{% if settings.show_heading == true %}
+				<div class="section-header-custom js-section-header-custom" style="display: none;">
+					<h2 class="section-header-custom-title">
+						<span>{{ collections[featured].title | escape }}</span>
+					</h2>
+					{%- if collections[featured].featured_image -%}
+						<a href="{{ collections[featured].url }}">
+							{{ collections[featured] | image_url: width: nil | image_tag: height: nil, srcset: nil }}
+						</a>
+					{%- endif -%}
+				</div>
+			{% endif %}
+
+			<div class="grid-uniform js-collection-grid-scroll"></div>
+			<div class="collection-scroll__loading js-collection-scrol-loading">
+				<img src="https://infinitescroller.magikcommerce.com/assets/images/mgk-loader.gif" width="" height="" alt="" />
+			</div>
+		</div>
+	</collection-scroll>
+{%- endif -%}

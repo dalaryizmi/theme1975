@@ -1,0 +1,14 @@
+{%- layout none -%}
+
+{% capture results %}
+  {% for item in collection.products %}
+    ,{
+      "featuredImage": {{- item.featured_image | image_url | json -}},
+      "url": {{ item.url | json }},
+      "handle": {{ item.handle | json }},
+      "title": {{ item.title | json }}
+    }
+  {% endfor %}
+{% endcapture %}
+
+{%- render 'collection-ajax', results: results -%}
